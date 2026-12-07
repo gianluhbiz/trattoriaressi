@@ -363,7 +363,7 @@ const PARTNERS = [
   'Caseificio Vailati',
   'Lo Psicologo delle Api',
   'Altromercato',
-  'METRO (Filiere Certificate)',
+  'Mercato Ittico e Ortofrutticolo di Milano',
   'MSC (Pesca Sostenibile)',
   'Cascina Alberona',
   'Pastificio Amadio',

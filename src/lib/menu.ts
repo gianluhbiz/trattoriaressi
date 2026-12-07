@@ -5,7 +5,7 @@ export type Dish = { name: string; desc?: L; price?: number; diet?: Diet; allerg
 export type Course = { id: string; title: L; note?: L; dishes: Dish[] }
 
 /**
- * Carta di novembre, dal menu "Post-trattoria sostenibile".
+ * Carta di dicembre, dal menu "Post-trattoria sostenibile".
  * I numeri in `allergens` rimandano alla tabella ALLERGENS (Reg. UE 1169/2011).
  */
 export const COURSES: Course[] = [
@@ -14,12 +14,13 @@ export const COURSES: Course[] = [
     title: { it: 'Antipasti', en: 'Starters' },
     dishes: [
       {
-        name: 'Selezione di Salumi del Territorio',
+        name: 'Antipasti Caldi e Freddi del Territorio',
         desc: {
-          it: 'Salame DOP di Varzi, Pancetta al pepe e Salame cotto artigianali, Porchetta cotta a legna.',
-          en: 'Varzi PDO salami, artisan peppered pancetta and cooked salami, wood-roasted porchetta.',
+          it: 'Salame/Cacciatore DOP di Varzi, pancetta al pepe, cotechino in crosta e mondeghili.',
+          en: 'Varzi PDO salami and cacciatore, peppered pancetta, cotechino in pastry and mondeghili meatballs.',
         },
-        price: 18,
+        price: 20,
+        allergens: [1, 3, 7],
       },
       {
         name: 'Selezione di Formaggi',
@@ -32,14 +33,13 @@ export const COURSES: Course[] = [
         allergens: [7],
       },
       {
-        name: 'Cinque Funghi in Cinque Cotture',
+        name: 'Lasagna di Patate',
         desc: {
-          it: 'Shitake in CBT con spezie Thai, Cardoncelli stufati con salsa di soia, Pleurotus marinati su frytop, Portobello fritto in pastella e Finferli trifolati.',
-          en: 'Sous-vide shiitake with Thai spices, king oysters braised in soy sauce, griddled marinated oyster mushrooms, battered Portobello and sautéed chanterelles.',
+          it: 'Lasagna con sfoglia di patate, pomodoro e verdure fresche di stagione.',
+          en: 'Lasagna layered with potato, tomato and fresh seasonal vegetables.',
         },
-        price: 20,
+        price: 14,
         diet: 'vegan',
-        allergens: [1, 6],
       },
       {
         name: 'Tradizione dell’Orto: Sei Proposte Vegetariane',
@@ -49,16 +49,16 @@ export const COURSES: Course[] = [
         },
         price: 18,
         diet: 'veg',
-        allergens: [1, 3, 9],
+        allergens: [1, 3, 7, 9],
       },
       {
-        name: 'Baccalà Mantecato',
+        name: 'Gratinato di Pescato',
         desc: {
-          it: 'Baccalà mantecato in pasta sfoglia, servito su crema di peperoni rossi e cipolla caramellata.',
-          en: 'Whipped salt cod in puff pastry, on red pepper cream and caramelised onion.',
+          it: 'Gratinato di pesci a filetto, molluschi e crostacei secondo il pescato del giorno, con grana padano.',
+          en: 'Gratin of fish fillets, molluscs and crustaceans from the day’s catch, with Grana Padano.',
         },
-        price: 18,
-        allergens: [1, 4],
+        price: 20,
+        allergens: [1, 2, 4, 7, 14],
       },
     ],
   },
@@ -67,21 +67,22 @@ export const COURSES: Course[] = [
     title: { it: 'Primi', en: 'First courses' },
     dishes: [
       {
-        name: 'Risotto Carnaroli con Porcini e Funghi dell’Orto',
+        name: 'Risotto allo Zafferano e Funghi Freschi',
         desc: {
-          it: 'Riso Carnaroli autentico mantecato all’olio EVO con funghi Porcini freschi dell’Oltrepò Pavese e selezione di funghi di stagione.',
-          en: 'Carnaroli rice finished with extra virgin olive oil, fresh Oltrepò Pavese porcini and seasonal mushrooms.',
+          it: 'Riso Carnaroli autentico mantecato con zafferano e funghi freschi.',
+          en: 'Carnaroli rice finished with saffron and fresh mushrooms.',
         },
         price: 18,
         diet: 'veg',
+        allergens: [7],
       },
       {
-        name: 'Pacchero Artigianale alle Verdure dell’Orto',
+        name: 'Gnocchi di Patate e Barbabietola alle Verdure dell’Orto',
         desc: {
-          it: 'Paccheri artigianali trafilati al bronzo saltati con mix di verdure fresche di stagione.',
-          en: 'Bronze-drawn artisan paccheri tossed with fresh seasonal vegetables.',
+          it: 'Gnocchi artigianali di patate e barbabietola saltati con verdure fresche dell’orto.',
+          en: 'Artisan potato and beetroot gnocchi tossed with fresh garden vegetables.',
         },
-        price: 14,
+        price: 16,
         diet: 'vegan',
         allergens: [1],
       },
@@ -96,22 +97,22 @@ export const COURSES: Course[] = [
         allergens: [1, 3, 7],
       },
       {
-        name: 'Ravioli di Brasato nel loro sugo',
+        name: 'Ravioli di Cassoeula in Brodo di Cappone e Verze',
         desc: {
-          it: 'Ravioli fatti in casa ripieni di brasato di manzo da allevamento etico e sostenibile.',
-          en: 'House-made ravioli filled with braised beef from ethical, sustainable farming, in their own jus.',
+          it: 'Ravioli fatti in casa ripieni di cassoeula, serviti in brodo di cappone e verze.',
+          en: 'House-made ravioli filled with cassoeula, served in capon broth with savoy cabbage.',
         },
         price: 18,
         allergens: [1, 3],
       },
       {
-        name: 'Gnocchi di Patate con Scorfano e Zafferano',
+        name: 'Linguine al Polpo, Pomodoro e Pescato del Giorno',
         desc: {
-          it: 'Gnocchi fatti in casa saltati con scorfano pescato all’amo, zafferano, panna e scarola.',
-          en: 'House-made potato gnocchi with line-caught scorpionfish, saffron, cream and escarole.',
+          it: 'Linguine artigianali con polpo, pomodoro e altro pescato, a seconda della disponibilità del giorno.',
+          en: 'Artisan linguine with octopus, tomato and other fish, depending on the day’s catch.',
         },
         price: 20,
-        allergens: [1, 4, 7],
+        allergens: [1, 4, 14],
       },
     ],
   },
@@ -129,33 +130,30 @@ export const COURSES: Course[] = [
         allergens: [12],
       },
       {
-        name: 'Galletto Ruspante alle Erbe Antiche',
+        name: 'Cappone Ruspante Disossato con Salsiccia e Castagne',
         desc: {
-          it: 'Galletto locale ruspante cotto al forno con intingolo alle erbe aromatiche tradizionali, servito con verdure fresche di stagione.',
-          en: 'Local free-range spring chicken roasted with a traditional herb sauce, with fresh seasonal vegetables.',
+          it: 'Cappone ruspante disossato e farcito con salsiccia e castagne, servito con verdure fresche di stagione.',
+          en: 'Boned free-range capon stuffed with sausage and chestnuts, with fresh seasonal vegetables.',
         },
-        price: 20,
-        allergens: [12],
+        price: 24,
       },
       {
-        name: 'Hummus di Zucca e Ceci con Senape',
+        name: 'Cinque Funghi in Cinque Cotture',
         desc: {
-          it: 'Hummus artigianale di ceci e zucca mantecato con senape, servito con il nostro mix di verdure fresche di stagione.',
-          en: 'Chickpea and pumpkin hummus blended with mustard, with our fresh seasonal vegetables.',
+          it: 'Shitake in CBT con spezie Thai, Cardoncelli stufati con salsa di soia, Pleurotus marinati su frytop, Portobello fritto in pastella e Chiodini trifolati.',
+          en: 'Sous-vide shiitake with Thai spices, king oysters braised in soy sauce, griddled marinated oyster mushrooms, battered Portobello and sautéed honey mushrooms.',
         },
-        price: 18,
+        price: 22,
         diet: 'vegan',
-        allergens: [10],
+        allergens: [1, 6],
       },
       {
-        name: 'Spiedone di Formaggi e Verdure dell’Orto',
+        name: 'Cassoeula di Costine e Verzini di Maiale',
         desc: {
-          it: 'Spiedini di tomino e caciocavallo alla piastra, alternati con il nostro mix di verdure fresche di stagione.',
-          en: 'Griddled tomino and caciocavallo skewers with our fresh seasonal vegetables.',
+          it: 'Cassoeula tradizionale con costine e verzini di maiale e verze, cotta lentamente.',
+          en: 'Traditional slow-cooked cassoeula with pork ribs, verzini sausages and savoy cabbage.',
         },
-        price: 18,
-        diet: 'veg',
-        allergens: [7],
+        price: 22,
       },
       {
         name: 'Filetto di Pescato del Giorno',
@@ -164,6 +162,7 @@ export const COURSES: Course[] = [
           en: 'Fresh fish fillet from the day’s market, griddled, with fresh seasonal vegetables.',
         },
         price: 28,
+        allergens: [4],
       },
     ],
   },
@@ -181,7 +180,7 @@ export const COURSES: Course[] = [
         diet: 'veg',
         allergens: [3, 7],
       },
-      { name: 'Frutta di Stagione', price: 4, diet: 'vegan' },
+      { name: 'Frutta di Stagione', price: 5, diet: 'vegan' },
       {
         name: 'Crostata di Castagne e Cioccolato',
         desc: {
@@ -190,7 +189,7 @@ export const COURSES: Course[] = [
         },
         price: 7,
         diet: 'veg',
-        allergens: [1, 3],
+        allergens: [1, 3, 7],
       },
       {
         name: 'Panna Cotta al Latte di Cocco',
@@ -203,14 +202,14 @@ export const COURSES: Course[] = [
         allergens: [6],
       },
       {
-        name: 'Torta Sbrisolona',
+        name: 'Panettone con Crema al Mascarpone all’Amaro Carthusia',
         desc: {
-          it: 'Dolce secco tradizionale fatto in casa con mandorle intere e burro d’affioramento.',
-          en: 'House-made traditional crumbly cake with whole almonds and cream-skimmed butter.',
+          it: 'Panettone servito con crema al mascarpone aromatizzata all’amaro Carthusia.',
+          en: 'Panettone with mascarpone cream flavoured with Carthusia amaro.',
         },
-        price: 7,
+        price: 5,
         diet: 'veg',
-        allergens: [1, 3, 7, 8],
+        allergens: [1, 3, 7],
       },
     ],
   },
@@ -228,18 +227,18 @@ export const VEGETABLES: { group: L; items: L }[] = [
   },
   {
     group: { it: 'Gli Ortaggi della Tradizione Rurale', en: 'Vegetables of the Rural Tradition' },
-    items: { it: 'Zucca, verze, broccoli e cavolfiori.', en: 'Pumpkin, savoy cabbage, broccoli and cauliflower.' },
+    items: { it: 'Verze, cavolo nero, broccoli e cavolfiori.', en: 'Savoy cabbage, cavolo nero, broccoli and cauliflower.' },
   },
   {
     group: { it: 'La Selezione dei Boschi e dei Prati', en: 'From the Woods and Meadows' },
     items: {
-      it: 'Funghi Porcini dell’Oltrepò Pavese, funghi Shitake, funghi Cardoncelli, funghi Pleurotus, funghi Portobello e funghi Finferli.',
-      en: 'Oltrepò Pavese porcini, shiitake, king oyster, oyster, Portobello and chanterelle mushrooms.',
+      it: 'Funghi Porcini dell’Oltrepò Pavese, funghi Shitake, funghi Cardoncelli, funghi Pleurotus, funghi Portobello e funghi Chiodini.',
+      en: 'Oltrepò Pavese porcini, shiitake, king oyster, oyster, Portobello and honey mushrooms.',
     },
   },
   {
     group: { it: 'Le Foglie e gli Ortaggi da Campo', en: 'Leaves and Field Vegetables' },
-    items: { it: 'Scarola fresca, finocchi e piattoni.', en: 'Fresh escarole, fennel and flat beans.' },
+    items: { it: 'Finocchi e carciofi.', en: 'Fennel and artichokes.' },
   },
 ]
 
@@ -248,18 +247,28 @@ export const ALLERGENS: { n: number; name: L; where?: L }[] = [
   {
     n: 1,
     name: { it: 'Glutine', en: 'Gluten' },
-    where: { it: 'Panificati, paccheri, lasagne, ravioli e gnocchi.', en: 'Bread, paccheri, lasagna, ravioli and gnocchi.' },
+    where: {
+      it: 'Panificati, antipasti caldi e freddi, gratinato di pescato, linguine, lasagne, ravioli, gnocchi e panettone.',
+      en: 'Bread, hot and cold starters, seafood gratin, linguine, lasagna, ravioli, gnocchi and panettone.',
+    },
   },
-  { n: 2, name: { it: 'Crostacei', en: 'Crustaceans' } },
+  {
+    n: 2,
+    name: { it: 'Crostacei', en: 'Crustaceans' },
+    where: { it: 'Gratinato di pescato.', en: 'Seafood gratin.' },
+  },
   {
     n: 3,
     name: { it: 'Uova', en: 'Eggs' },
-    where: { it: 'Lasagne, ravioli, sformati, torte e crostate.', en: 'Lasagna, ravioli, flans, cakes and tarts.' },
+    where: {
+      it: 'Antipasti caldi e freddi, lasagne, ravioli, sformati, torte, crostate e panettone.',
+      en: 'Hot and cold starters, lasagna, ravioli, flans, cakes, tarts and panettone.',
+    },
   },
   {
     n: 4,
     name: { it: 'Pesce', en: 'Fish' },
-    where: { it: 'Baccalà mantecato e gnocchi allo scorfano.', en: 'Whipped salt cod and scorpionfish gnocchi.' },
+    where: { it: 'Filetto e gratinato di pescato, linguine.', en: 'Fish fillet, seafood gratin and linguine.' },
   },
   { n: 5, name: { it: 'Arachidi', en: 'Peanuts' } },
   {
@@ -270,30 +279,30 @@ export const ALLERGENS: { n: number; name: L; where?: L }[] = [
   {
     n: 7,
     name: { it: 'Latte e latticini', en: 'Milk and dairy' },
-    where: { it: 'Formaggi, lasagne, gnocchi, spiedoni e torte.', en: 'Cheeses, lasagna, gnocchi, skewers and cakes.' },
+    where: {
+      it: 'Formaggi, antipasti caldi e freddi, gratinato di pescato, risotto, lasagne, gnocchi, sformati, torte e panettone.',
+      en: 'Cheeses, hot and cold starters, seafood gratin, risotto, lasagna, gnocchi, flans, cakes and panettone.',
+    },
   },
-  {
-    n: 8,
-    name: { it: 'Frutta a guscio', en: 'Tree nuts' },
-    where: { it: 'Torta sbrisolona (mandorle).', en: 'Sbrisolona cake (almonds).' },
-  },
+  { n: 8, name: { it: 'Frutta a guscio', en: 'Tree nuts' } },
   {
     n: 9,
     name: { it: 'Sedano', en: 'Celery' },
-    where: { it: 'Basi orticole e Tradizione dell’Orto.', en: 'Vegetable bases and the Tradizione dell’Orto starter.' },  },
-  {
-    n: 10,
-    name: { it: 'Senape', en: 'Mustard' },
-    where: { it: 'Hummus di zucca e ceci.', en: 'Pumpkin and chickpea hummus.' },
+    where: { it: 'Basi orticole e Tradizione dell’Orto.', en: 'Vegetable bases and the Tradizione dell’Orto starter.' },
   },
+  { n: 10, name: { it: 'Senape', en: 'Mustard' } },
   { n: 11, name: { it: 'Sesamo', en: 'Sesame' } },
   {
     n: 12,
     name: { it: 'Anidride solforosa e solfiti', en: 'Sulphur dioxide and sulphites' },
-    where: { it: 'Brasato e galletto (cotture con vino).', en: 'Braised beef and spring chicken (cooked in wine).' },
+    where: { it: 'Brasato (cottura con vino).', en: 'Braised beef (cooked in wine).' },
   },
   { n: 13, name: { it: 'Lupini', en: 'Lupin' } },
-  { n: 14, name: { it: 'Molluschi', en: 'Molluscs' } },
+  {
+    n: 14,
+    name: { it: 'Molluschi', en: 'Molluscs' },
+    where: { it: 'Gratinato di pescato e linguine al polpo.', en: 'Seafood gratin and octopus linguine.' },
+  },
 ]
 
 export type Plate = { src: string; name: L; w: number; h: number }

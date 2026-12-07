@@ -125,8 +125,8 @@ export default function Menu() {
           className="max-w-[46ch] text-lg leading-relaxed text-cream/85 md:col-span-5"
         >
           {t({
-            it: 'La carta di novembre. Cambia con le stagioni e segue i tempi della cucina: ogni piatto è preparato con calma, per ogni ospite.',
-            en: 'The November menu. It changes with the seasons and keeps the kitchen’s own pace: every dish is cooked with care, for every guest.',
+            it: 'La carta di dicembre. Cambia con le stagioni e segue i tempi della cucina: ogni piatto è preparato con calma, per ogni ospite.',
+            en: 'The December menu. It changes with the seasons and keeps the kitchen’s own pace: every dish is cooked with care, for every guest.',
           })}
         </motion.p>
       </header>
