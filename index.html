@@ -102,9 +102,6 @@
           s = "a26f6f9d-c884-4c72-b38f-1dab050b476c",
           l;
         function t(r) {
-          try {
-            if (localStorage.notrack) return;
-          } catch (e) {}
           var p = location.pathname;
           if (p === l) return;
           l = p;
@@ -120,11 +117,7 @@
             }),
           }).catch(function () {});
         }
-        var ref = null;
-        try {
-          if (document.referrer) ref = new URL(document.referrer).origin;
-        } catch (e) {}
-        t(ref);
+        t(document.referrer || null);
         var h = history.pushState;
         history.pushState = function () {
           h.apply(this, arguments);
