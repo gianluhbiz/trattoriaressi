@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { LegalLayout, LegalSection } from '../components/LegalLayout'
 import { useConsent } from '../lib/consent'
@@ -37,6 +38,59 @@ function MapPreference() {
   )
 }
 
+/** Chiave letta dallo script delle statistiche in index.html: se presente, non conta la visita. */
+const NOTRACK = 'notrack'
+
+function readOptOut() {
+  try {
+    return !!localStorage.getItem(NOTRACK)
+  } catch {
+    return false
+  }
+}
+
+function StatsPreference() {
+  const { t } = useLang()
+  const [optedOut, setOptedOut] = useState(readOptOut)
+  const choose = (out: boolean) => {
+    try {
+      if (out) localStorage.setItem(NOTRACK, '1')
+      else localStorage.removeItem(NOTRACK)
+    } catch {
+      /* storage non disponibile: la scelta non può essere salvata */
+    }
+    setOptedOut(readOptOut())
+  }
+  return (
+    <div className="rounded-2xl border border-cream/15 bg-char p-5">
+      <p className="font-semibold text-cream">{t({ it: 'Statistiche di visita', en: 'Visit statistics' })}</p>
+      <p className="mt-1 text-sm" aria-live="polite">
+        {optedOut
+          ? t({ it: 'Stato: escluso. Le tue visite non vengono contate.', en: 'Status: opted out. Your visits are not counted.' })
+          : t({ it: 'Stato: incluso. Le visite vengono contate in forma anonima.', en: 'Status: included. Visits are counted anonymously.' })}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => choose(false)}
+          aria-pressed={!optedOut}
+          className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${!optedOut ? 'border-cream bg-cream text-ink' : 'border-cream/30 hover:border-cream'}`}
+        >
+          {t({ it: 'Includimi', en: 'Include me' })}
+        </button>
+        <button
+          type="button"
+          onClick={() => choose(true)}
+          aria-pressed={optedOut}
+          className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${optedOut ? 'border-cream bg-cream text-ink' : 'border-cream/30 hover:border-cream'}`}
+        >
+          {t({ it: 'Escludimi', en: 'Opt me out' })}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function Cookie() {
   const { lang } = useLang()
   const it = lang === 'it'
@@ -52,8 +106,8 @@ export default function Cookie() {
       <LegalSection title={it ? 'In breve' : 'In short'}>
         <p>
           {it
-            ? 'Il sito non usa cookie di profilazione, pubblicità o statistiche. Salva nel browser solo due preferenze tecniche. L’unico servizio di terze parti che può installare cookie è la mappa di Google, che resta bloccata finché non la carichi tu. Per questo non vedi un banner all’apertura del sito.'
-            : 'The website uses no profiling, advertising or analytics cookies. It only saves two technical preferences in your browser. The only third-party service that may set cookies is the Google map, which stays blocked until you load it yourself. That is why no banner appears when you open the website.'}
+            ? 'Il sito non usa cookie di profilazione, pubblicità o statistiche. Conta le visite in forma anonima senza salvare nulla sul tuo dispositivo. Salva nel browser solo preferenze tecniche. L’unico servizio di terze parti che può installare cookie è la mappa di Google, che resta bloccata finché non la carichi tu. Per questo non vedi un banner all’apertura del sito.'
+            : 'The website uses no profiling, advertising or analytics cookies. It counts visits anonymously without storing anything on your device. It only saves technical preferences in your browser. The only third-party service that may set cookies is the Google map, which stays blocked until you load it yourself. That is why no banner appears when you open the website.'}
         </p>
       </LegalSection>
 
@@ -91,6 +145,17 @@ export default function Cookie() {
                 </td>
                 <td>{it ? 'Finché non cambi scelta o cancelli i dati del sito.' : 'Until you change your choice or clear the site data.'}</td>
               </tr>
+              <tr>
+                <td>
+                  <code>notrack</code>
+                </td>
+                <td>
+                  {it
+                    ? 'Creato solo se chiedi di essere escluso dalle statistiche di visita: finché c’è, le tue visite non vengono contate.'
+                    : 'Created only if you ask to be left out of the visit statistics: while it exists, your visits are not counted.'}
+                </td>
+                <td>{it ? 'Finché non cambi scelta o cancelli i dati del sito.' : 'Until you change your choice or clear the site data.'}</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -125,6 +190,7 @@ export default function Cookie() {
             : 'You can give or withdraw consent at any time. Withdrawal takes effect immediately: the map disappears and is no longer loaded. Cookies Google may already have set stay in your browser until you clear them in your browser settings.'}
         </p>
         <MapPreference />
+        <StatsPreference />
         <p>
           {it
             ? 'Puoi anche bloccare o cancellare cookie e dati dei siti dalle impostazioni del tuo browser.'

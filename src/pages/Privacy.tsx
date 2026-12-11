@@ -51,8 +51,8 @@ export default function Privacy() {
       <LegalSection title={it ? '2. Cosa fa e cosa non fa questo sito' : '2. What this website does and does not do'}>
         <p>
           {it
-            ? 'Il sito è una vetrina: non ha moduli che inviano dati a un nostro server, non ha account, newsletter, pagamenti, statistiche di visita, pixel pubblicitari o pulsanti social incorporati.'
-            : 'This website is a showcase: it has no forms that send data to a server of ours, no accounts, newsletter, payments, visitor analytics, advertising pixels or embedded social buttons.'}
+            ? 'Il sito è una vetrina: non ha moduli che inviano dati a un nostro server, non ha account, newsletter, pagamenti, pixel pubblicitari o pulsanti social incorporati. Conta le visite in forma anonima, senza cookie e senza profilazione (punto 3.c).'
+            : 'This website is a showcase: it has no forms that send data to a server of ours, no accounts, newsletter, payments, advertising pixels or embedded social buttons. It counts visits anonymously, without cookies or profiling (point 3.c).'}
         </p>
         <p>
           {it
@@ -108,7 +108,30 @@ export default function Privacy() {
             : 'Allergies, intolerances and dietary needs: if you choose to tell us, they may reveal health information (Art. 9 GDPR). We use them only to prepare your meal safely, based on your explicit consent (Art. 9(2)(a) GDPR), and keep them no longer than needed.Only tell us what the kitchen needs: you can also tell us in person, at the table.'}
         </p>
 
-        <h3>{it ? 'c) Mappa di Google (solo con il tuo consenso)' : 'c) Google map (only with your consent)'}</h3>
+        <h3>{it ? 'c) Statistiche di visita' : 'c) Visit statistics'}</h3>
+        <p>
+          {it
+            ? 'Per sapere quante persone visitano il sito e da dove arrivano, a ogni pagina aperta il sito invia: la pagina visitata, il sito di provenienza (solo il dominio, per esempio google.com) e l’eventuale parametro utm_source del link. Non usiamo cookie, non salviamo identificativi sul tuo dispositivo e non registriamo l’indirizzo IP nelle statistiche: i dati raccolti non permettono di riconoscerti né di seguirti tra una visita e l’altra.'
+            : 'To know how many people visit the website and where they come from, each time a page opens the website sends: the page visited, the referring site (domain only, for example google.com) and the link’s utm_source parameter, if any. We use no cookies, store no identifiers on your device and do not record your IP address in the statistics: the data collected cannot identify you or follow you from one visit to the next.'}
+        </p>
+        <ul>
+          <li>{it ? 'Finalità: misurare in forma aggregata le visite al sito.' : 'Purpose: measuring visits to the website in aggregate.'}</li>
+          <li>
+            {it
+              ? 'Base giuridica: legittimo interesse del titolare a capire come viene usato il sito (art. 6.1.f GDPR).'
+              : 'Legal basis: the controller’s legitimate interest in understanding how the website is used (Art. 6(1)(f) GDPR).'}
+          </li>
+          <li>
+            {it ? 'Conservazione:' : 'Retention:'} {r(RETENTION.analytics)}
+          </li>
+          <li>
+            {it ? 'Opposizione: puoi escluderti dalle statistiche in qualsiasi momento dalle ' : 'Objection: you can opt out of the statistics at any time from the '}
+            <Link to="/cookie#preferenze">{it ? 'preferenze' : 'preferences'}</Link>
+            {it ? ' (art. 21 GDPR).' : ' (Art. 21 GDPR).'}
+          </li>
+        </ul>
+
+        <h3>{it ? 'd) Mappa di Google (solo con il tuo consenso)' : 'd) Google map (only with your consent)'}</h3>
         <p>
           {it
             ? 'La mappa nella sezione “Orari e dove trovarci” si carica solo se premi “Carica la mappa”. Da quel momento il tuo browser si collega a Google, che riceve il tuo indirizzo IP e può usare cookie e strumenti simili come titolare autonomo, secondo la propria informativa. Base giuridica: consenso (art. 6.1.a GDPR e art. 122 del Codice privacy), revocabile in qualsiasi momento senza conseguenze. I dettagli sono nella '
@@ -116,14 +139,14 @@ export default function Privacy() {
           <Link to="/cookie">cookie policy</Link>.
         </p>
 
-        <h3>{it ? 'd) Preferenze salvate nel browser' : 'd) Preferences saved in your browser'}</h3>
+        <h3>{it ? 'e) Preferenze salvate nel browser' : 'e) Preferences saved in your browser'}</h3>
         <p>
           {it
-            ? 'Il sito ricorda nel tuo browser la lingua scelta e la tua scelta sulla mappa. Questi dati restano sul tuo dispositivo e non ci vengono inviati.'
-            : 'The website remembers in your browser the language you chose and your choice about the map. This data stays on your device and is not sent to us.'}
+            ? 'Il sito ricorda nel tuo browser la lingua scelta, la tua scelta sulla mappa e, se lo chiedi, l’esclusione dalle statistiche. Questi dati restano sul tuo dispositivo e non ci vengono inviati.'
+            : 'The website remembers in your browser the language you chose, your choice about the map and, if you ask for it, your opt-out from the statistics. This data stays on your device and is not sent to us.'}
         </p>
 
-        <h3>{it ? 'e) Link ad altri siti' : 'e) Links to other websites'}</h3>
+        <h3>{it ? 'f) Link ad altri siti' : 'f) Links to other websites'}</h3>
         <p>
           {it
             ? 'I collegamenti a WhatsApp, Google Maps, TripAdvisor, Facebook e al sito dello sviluppatore non trasmettono dati finché non li apri. Una volta aperti, si applicano le informative di quei servizi.'
@@ -138,6 +161,11 @@ export default function Privacy() {
             {it
               ? 'Vercel Inc. (Stati Uniti), fornitore di hosting del sito, che tratta i dati di navigazione per nostro conto come responsabile del trattamento (art. 28 GDPR).'
               : 'Vercel Inc. (United States), the website hosting provider, which processes browsing data on our behalf as a processor (Art. 28 GDPR).'}
+          </li>
+          <li>
+            {it
+              ? 'Lo sviluppatore del sito (pagehaus.it), che gestisce il servizio di statistiche per nostro conto come responsabile del trattamento (art. 28 GDPR), tramite Supabase Inc. come sub-responsabile, con i dati su server nell’Unione europea.'
+              : 'The website developer (pagehaus.it), which runs the statistics service on our behalf as a processor (Art. 28 GDPR), through Supabase Inc. as a sub-processor, with the data on servers in the European Union.'}
           </li>
           <li>
             {it
@@ -156,8 +184,8 @@ export default function Privacy() {
       <LegalSection title={it ? '5. Trasferimenti fuori dallo Spazio economico europeo' : '5. Transfers outside the European Economic Area'}>
         <p>
           {it
-            ? 'Vercel, Google e Meta possono trattare dati negli Stati Uniti. Questi trasferimenti avvengono sulla base della decisione di adeguatezza della Commissione europea sul EU-U.S. Data Privacy Framework, per le società certificate, oppure delle clausole contrattuali tipo approvate dalla Commissione (artt. 45 e 46 GDPR).'
-            : 'Vercel, Google and Meta may process data in the United States. These transfers rely on the European Commission’s adequacy decision on the EU-U.S. Data Privacy Framework, for certified companies, or on the standard contractual clauses approved by the Commission (Arts. 45 and 46 GDPR).'}
+            ? 'I dati delle statistiche restano su server Supabase nell’Unione europea. Vercel, Google e Meta possono trattare dati negli Stati Uniti. Questi trasferimenti avvengono sulla base della decisione di adeguatezza della Commissione europea sul EU-U.S. Data Privacy Framework, per le società certificate, oppure delle clausole contrattuali tipo approvate dalla Commissione (artt. 45 e 46 GDPR).'
+            : 'The statistics data stays on Supabase servers in the European Union. Vercel, Google and Meta may process data in the United States. These transfers rely on the European Commission’s adequacy decision on the EU-U.S. Data Privacy Framework, for certified companies, or on the standard contractual clauses approved by the Commission (Arts. 45 and 46 GDPR).'}
         </p>
       </LegalSection>
 

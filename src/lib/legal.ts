@@ -12,7 +12,7 @@ export const isTodo = (l: L) => l.it.startsWith('[DA COMPLETARE')
 const same = (v: string): L => ({ it: v, en: v })
 
 /** Data dell'ultima revisione di informativa privacy e cookie policy. */
-export const POLICY_UPDATED: L = { it: '11 ottobre 2026', en: '11 October 2026' }
+export const POLICY_UPDATED: L = { it: '11 dicembre 2026', en: '11 December 2026' }
 
 /** Titolare del sito e del trattamento (art. 7 D.Lgs. 70/2003, art. 35 DPR 633/1972, art. 13 GDPR). */
 export const OWNER = {
@@ -35,5 +35,10 @@ export const RETENTION = {
   logs: {
     it: 'i log sono gestiti da Vercel e cancellati automaticamente. Quelli che possiamo consultare restano disponibili per 1 ora; Vercel conserva i dati per il tempo minimo necessario a erogare il servizio e a garantirne la sicurezza, poi li cancella o li rende anonimi.',
     en: 'logs are managed by Vercel and deleted automatically. Those we can access remain available for 1 hour; Vercel keeps data for the minimum period needed to provide and secure the service, then deletes or anonymises it.',
+  },
+  /** Statistiche: le righe non identificano nessuno, quindi non hanno scadenza; l'IP resta solo nei log di Supabase. */
+  analytics: {
+    it: 'i conteggi delle visite non identificano nessuno e vengono conservati senza scadenza, per confrontare l’andamento nel tempo. L’indirizzo IP non viene salvato nelle statistiche: compare solo nei log tecnici di Supabase, che li cancella automaticamente dopo pochi giorni.',
+    en: 'visit counts identify no one and are kept with no expiry, to compare trends over time. The IP address is not saved in the statistics: it only appears in Supabase’s technical logs, which Supabase deletes automatically after a few days.',
   },
 }
